@@ -15,11 +15,11 @@
   /* palette: cream base · dark olive · orange accent */
   --bg: #f5efe2; --surface: #fffcf5; --surface-2: #ede5d3; --line: #e2d8c3; --line-2: #d1c5aa;
   --ink: #1f2416; --ink-2: #3e4433; --muted: #6b6b56;
-  --accent: #4b5a2a; --accent-2: #3a4720; --accent-soft: #e6e7d0;
+  --accent: #3a4720; --accent-2: #434f2a; --accent-soft: #e6e7d0;
   --orange: #ff6b1a; --orange-2: #e85a0c;
   --gold: #ff6b1a; --gold-ink: #c2520e; --gold-soft: #ffe4d2;
   --dark: #3a4720; --dark-2: #434f2a; --dark-3: #4f5c35; --on-dark: #f5efe2; --on-dark-2: #c8c2ab;
-  --warn: #8a5a00; --warn-soft: #fbf0d8; --ok: #3f6b1f; --ok-soft: #e4eed5; --demo: #6b3fa0; --demo-soft: #f0e9fa;
+  --warn: #8a5a00; --warn-soft: #fbf0d8; --ok: #3a4720; --ok-soft: #e6e7d0; --demo: #6b3fa0; --demo-soft: #f0e9fa;
   --sh: 0 1px 2px rgba(31,36,22,.05), 0 8px 24px -12px rgba(31,36,22,.16);
   --sh-2: 0 2px 4px rgba(31,36,22,.06), 0 24px 48px -20px rgba(31,36,22,.3);
   --font: 'IBM Plex Sans Arabic', system-ui, 'Segoe UI', Tahoma, sans-serif;

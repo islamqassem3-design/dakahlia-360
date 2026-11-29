@@ -1,11 +1,11 @@
-import { icon, esc, badge, crumbs, empty, agencyById } from '../ui.js?v=202611291407';
-import { projects, sectors, projectStatuses } from '../data/projects.js?v=202611291407';
-import { places } from '../data/places.js?v=202611291407';
-import { CENTER_COORDS, GOV_OUTLINE } from '../data/geo.js?v=202611291407';
-import { services } from '../data/services.js?v=202611291407';
-import { normalize } from '../lib/search.js?v=202611291407';
-import { relatedProjects, relatedIdeasForProject, projectOpportunities, opportunityToIdea, linkProject, allIdeas, SIM_NOTE, sectorById as ideaSector } from '../lib/innovation.js?v=202611291407';
-import { isTeam } from '../lib/team.js?v=202611291407';
+import { icon, esc, badge, crumbs, empty, agencyById } from '../ui.js?v=202611291410';
+import { projects, sectors, projectStatuses } from '../data/projects.js?v=202611291410';
+import { places } from '../data/places.js?v=202611291410';
+import { CENTER_COORDS, GOV_OUTLINE } from '../data/geo.js?v=202611291410';
+import { services } from '../data/services.js?v=202611291410';
+import { normalize } from '../lib/search.js?v=202611291410';
+import { relatedProjects, relatedIdeasForProject, projectOpportunities, opportunityToIdea, linkProject, allIdeas, SIM_NOTE, sectorById as ideaSector } from '../lib/innovation.js?v=202611291410';
+import { isTeam } from '../lib/team.js?v=202611291410';
 
 export const sectorById = Object.fromEntries(sectors.map((s) => [s.id, s]));
 export const statusById = Object.fromEntries(projectStatuses.map((s) => [s.id, s]));
@@ -38,7 +38,7 @@ export function baseMap(L, el, opts = {}) {
     maxZoom: 18,
     attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
   }).addTo(map);
-  L.geoJSON(GOV_OUTLINE, { style: { color: '#4b5a2a', weight: 2, fillColor: '#4b5a2a', fillOpacity: 0.05, dashArray: '6 4' }, interactive: false }).addTo(map);
+  L.geoJSON(GOV_OUTLINE, { style: { color: '#3a4720', weight: 2, fillColor: '#3a4720', fillOpacity: 0.05, dashArray: '6 4' }, interactive: false }).addTo(map);
   return map;
 }
 
