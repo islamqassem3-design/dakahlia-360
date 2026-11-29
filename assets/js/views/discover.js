@@ -1,9 +1,9 @@
-import { icon, esc, badge, crumbs, empty } from '../ui.js?v=202611291357';
-import { pois, poiCats, profiles, economy, investSteps, discoverSources as S, SOURCE_KIND } from '../data/discover.js?v=202611291357';
-import { places } from '../data/places.js?v=202611291357';
-import { services } from '../data/services.js?v=202611291357';
-import { projects } from '../data/projects.js?v=202611291357';
-import { loadLeaflet, baseMap, placeById } from './map.js?v=202611291357';
+import { icon, esc, badge, crumbs, empty } from '../ui.js?v=202611291407';
+import { pois, poiCats, profiles, economy, investSteps, discoverSources as S, SOURCE_KIND } from '../data/discover.js?v=202611291407';
+import { places } from '../data/places.js?v=202611291407';
+import { services } from '../data/services.js?v=202611291407';
+import { projects } from '../data/projects.js?v=202611291407';
+import { loadLeaflet, baseMap, placeById } from './map.js?v=202611291407';
 
 const catById = Object.fromEntries(poiCats.map((c) => [c.id, c]));
 

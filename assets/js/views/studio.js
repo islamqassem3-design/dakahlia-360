@@ -1,12 +1,12 @@
 // Prototype Studio (#/studio?idea=) and interactive prototypes (#/proto/:type?idea=).
 // All prototype data is DEMO data stored in this browser; nothing connects to a government system.
-import { icon, esc, crumbs, empty, badge } from '../ui.js?v=202611291357';
-import { services } from '../data/services.js?v=202611291357';
-import { places } from '../data/places.js?v=202611291357';
-import { projects, sectors as projSectors } from '../data/projects.js?v=202611291357';
-import { loadLeaflet, baseMap } from './map.js?v=202611291357';
-import { getIdea, getWS, saveWS, stageOf, setStage, PROTO_TYPES, suggestProto, linkedProjects, val, sectorById } from '../lib/innovation.js?v=202611291357';
-import { isTeam } from '../lib/team.js?v=202611291357';
+import { icon, esc, crumbs, empty, badge } from '../ui.js?v=202611291407';
+import { services } from '../data/services.js?v=202611291407';
+import { places } from '../data/places.js?v=202611291407';
+import { projects, sectors as projSectors } from '../data/projects.js?v=202611291407';
+import { loadLeaflet, baseMap } from './map.js?v=202611291407';
+import { getIdea, getWS, saveWS, stageOf, setStage, PROTO_TYPES, suggestProto, linkedProjects, val, sectorById } from '../lib/innovation.js?v=202611291407';
+import { isTeam } from '../lib/team.js?v=202611291407';
 
 const DEMO = 'نموذج تجريبي ببيانات تجريبية للعرض فقط، ولا يتصل بأي نظام حكومي.';
 const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -139,7 +139,7 @@ async function trackingMount(root, idea) {
     L = await loadLeaflet(); const m = el.querySelector('#tkmap'); if (!m) return;
     map = baseMap(L, m, { scroll: false });
     if (rows.length) map.fitBounds(L.latLngBounds(rows.map((r) => [r.lat, r.lng])).pad(0.15), { animate: false }); else map.setView([31.05, 31.55], 9);
-    rows.forEach((r) => { mk[r.id] = L.circleMarker([r.lat, r.lng], { radius: 7, color: '#fff', weight: 2, fillColor: r.status === 'done' ? '#3f6b1f' : r.status === 'ongoing' ? '#ff6b1a' : '#2b3420', fillOpacity: 1 }).bindPopup(`<div class="mpop"><b>${esc(r.name)}</b><small>${r.prog}% (تجريبي)</small></div>`).on('click', () => show(r.id)).addTo(map); });
+    rows.forEach((r) => { mk[r.id] = L.circleMarker([r.lat, r.lng], { radius: 7, color: '#fff', weight: 2, fillColor: r.status === 'done' ? '#3f6b1f' : r.status === 'ongoing' ? '#ff6b1a' : '#3a4720', fillOpacity: 1 }).bindPopup(`<div class="mpop"><b>${esc(r.name)}</b><small>${r.prog}% (تجريبي)</small></div>`).on('click', () => show(r.id)).addTo(map); });
   } catch { el.querySelector('#tkmap').innerHTML = '<div class="maperr"><p>تعذّر تحميل الخريطة.</p></div>'; }
 }
 
