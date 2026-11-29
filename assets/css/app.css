@@ -174,13 +174,8 @@ main { outline: none; min-height: 60vh; }
 .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-200); }
 .product { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-3xl); padding: var(--s-300); display: flex; flex-direction: column; gap: var(--s-100); transition: transform .5s var(--ease), box-shadow .3s var(--ease); }
 .product:hover { transform: translateY(-4px); box-shadow: var(--sh-2); }
-.product:first-child { background: var(--dark); color: var(--on-dark); border-color: var(--dark); }
-.product:first-child p { color: var(--on-dark-2); }
-.product:first-child .link { color: var(--gold); }
-.product:first-child .product__ic { background: var(--dark-3); color: var(--gold); }
 .product__top { display: flex; justify-content: space-between; align-items: center; }
 .product__n { color: var(--gold-ink); }
-.product:first-child .product__n { color: var(--gold); }
 .product__ic { width: 48px; height: 48px; border-radius: var(--r-xl); display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-top: var(--s-75); }
 .product__ic .ic { font-size: 24px; }
 .product p { color: var(--muted); flex: 1; }
@@ -250,9 +245,6 @@ main { outline: none; min-height: 60vh; }
 .tile > .ic { font-size: 28px; color: var(--accent); }
 .tile h3 { font-size: 18px; line-height: 28px; font-weight: 500; }
 .tile p { color: var(--muted); font-size: 14px; line-height: 20px; }
-.tile--dark { background: var(--dark); color: var(--on-dark); border-color: var(--dark); }
-.tile--dark p { color: var(--on-dark-2); }
-.tile--dark > .ic, .tile--dark .link { color: var(--gold); }
 .hotlines { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: var(--s-75); }
 .hot { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2xl); padding: var(--s-100) var(--s-200); display: grid; transition: border-color .3s var(--ease); }
 .hot:hover { border-color: var(--accent); }
@@ -339,12 +331,11 @@ main { outline: none; min-height: 60vh; }
 .side { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2xl); padding: var(--s-200); display: grid; gap: var(--s-75); text-align: start; }
 .side h3 { font-size: 12px; line-height: 16px; color: var(--muted); font-weight: 600; display: flex; gap: var(--s-75); align-items: center; }
 .side--ai, .side--link { display: flex; align-items: center; gap: var(--s-100); transition: transform .5s var(--ease); }
-.side--ai { background: var(--dark); color: var(--on-dark); border-color: var(--dark); }
 .side--ai:hover, .side--link:hover { transform: translateY(-2px); }
-.side--ai > .ic { color: var(--gold); font-size: 24px; }
+.side--ai > .ic { color: var(--accent); font-size: 24px; }
 .side--link > .ic:first-child { color: var(--accent); font-size: 24px; }
 .side--ai span, .side--link span { display: grid; flex: 1; }
-.side--ai small { color: var(--on-dark-2); font-size: 12px; line-height: 16px; }
+.side--ai small { color: var(--muted); font-size: 12px; line-height: 16px; }
 .side--link small { color: var(--muted); font-size: 12px; line-height: 16px; }
 .agmini { display: grid; padding: var(--s-100); border-radius: var(--r-lg); background: var(--surface-2); }
 .agmini small { color: var(--muted); font-size: 12px; line-height: 16px; }
@@ -375,8 +366,7 @@ main { outline: none; min-height: 60vh; }
 .pcard b { font-size: 18px; line-height: 28px; font-weight: 500; }
 .pcard small { color: var(--muted); font-size: 12px; line-height: 16px; }
 .pcard .ic { position: absolute; inset-inline-end: var(--s-200); top: 50%; translate: 0 -50%; font-size: 16px; color: var(--muted); }
-.pcard--cap { background: var(--dark); color: var(--on-dark); border-color: var(--dark); }
-.pcard--cap small, .pcard--cap .ic { color: var(--gold); }
+.pcard--cap small { color: var(--accent); font-weight: 600; }
 .tabs { display: flex; gap: var(--s-50); overflow-x: auto; padding: var(--s-50); background: color-mix(in srgb, var(--surface) 85%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: var(--r-full); width: max-content; max-width: 100%; position: sticky; top: 80px; z-index: 5; scrollbar-width: none; }
 .tabs a, .tabs button { padding: var(--s-75) var(--s-200); border-radius: var(--r-full); white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 500; border: 0; background: none; transition: background-color .3s var(--ease); }
 .tabs a:hover, .tabs button:hover { background: var(--surface-2); }
@@ -711,23 +701,23 @@ main { outline: none; min-height: 60vh; }
    Interaction layer (review round 1): hovered cards turn dark,
    icons move, a quiet gold cursor follows the mouse (pointer: fine only).
    ===================================================================== */
-:where(.pain, .product, .benefit, .hsteps li, .stats > div, .cat, .scard, .tile, .agcard, .pcard, .issue, .ecard, .poi, .hot, .chan, .sgroups .sg__i, .side--link, .legend > div, .path li > div, .pal .sg__i) {
+:where(.pain, .product, .benefit, .hsteps li, .stats > div, .cat, .scard, .tile, .agcard, .pcard, .issue, .ecard, .poi, .hot, .chan, .sgroups .sg__i, .side--link, .side--ai, .legend > div, .path li > div, .pal .sg__i) {
   transition: background-color .5s var(--ease), border-color .5s var(--ease), color .5s var(--ease), box-shadow .5s var(--ease), transform .5s var(--ease);
 }
 @media (hover: hover) {
-  :is(.pain, .product, .benefit, .hsteps li, .stats > div, .cat, .scard, .tile, .agcard, .pcard, .issue, .ecard, .poi, .hot, .chan, .sgroups .sg__i, .side--link, .path li > div):hover {
+  :is(.pain, .product, .benefit, .hsteps li, .stats > div, .cat, .scard, .tile, .agcard, .pcard, .issue, .ecard, .poi, .hot, .chan, .sgroups .sg__i, .side--link, .side--ai, .path li > div):hover {
     background: var(--dark); border-color: var(--dark); color: var(--on-dark);
     transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(31, 36, 22, .55);
   }
   /* secondary text on dark */
-  :is(.pain, .product, .benefit, .hsteps li, .stats > div, .cat, .scard, .tile, .agcard, .pcard, .issue, .ecard, .poi, .chan, .sgroups .sg__i, .side--link, .path li > div):hover :is(p, small, .cat__h, .cat__n, .scard__m, .poi__b span, .poi__b small, .sg__b small, .chan small, .stats span, .muted) { color: var(--on-dark-2); }
+  :is(.pain, .product, .benefit, .hsteps li, .stats > div, .cat, .scard, .tile, .agcard, .pcard, .issue, .ecard, .poi, .chan, .sgroups .sg__i, .side--link, .side--ai, .path li > div):hover :is(p, small, .cat__h, .cat__n, .scard__m, .poi__b span, .poi__b small, .sg__b small, .chan small, .stats span, .muted) { color: var(--on-dark-2); }
   :is(.stats > div):hover b, .hot:hover b { color: var(--gold); }
   .hot:hover span { color: var(--on-dark-2); }
   /* links and numbers turn gold */
   :is(.pain, .product, .benefit, .tile, .ecard, .path li > div):hover :is(.link, .pain__n, .product__n, .src, summary) { color: var(--gold); }
   /* icon tiles invert */
   :is(.product, .benefit, .cat, .scard, .chan, .sgroups .sg__i):hover :is(.product__ic, .cat__ic, .scard__ic, .chan__ic, .sg__ic, .benefit > .ic) { background: var(--dark-3); color: var(--gold); }
-  :is(.tile, .issue, .ecard, .side--link):hover > .ic { color: var(--gold); }
+  :is(.tile, .issue, .ecard, .side--link, .side--ai):hover > .ic { color: var(--gold); }
   .scard:hover .scard__go { background: var(--gold); color: var(--dark); }
   :is(.scard, .agcard, .pcard, .cat):hover :is(.chip, .pill) { background: var(--dark-3); color: var(--on-dark); }
   .agcard:hover .pill, .ecard:hover details .srcs small { background: var(--dark-3); color: var(--on-dark-2); }
@@ -735,7 +725,6 @@ main { outline: none; min-height: 60vh; }
   .poi:hover .poi__art { background: var(--dark-3); color: var(--gold); }
   .hsteps li:hover::before, .path li:has(> div:hover)::before { background: var(--gold); color: var(--dark); }
   .chan:hover .chan__go, .sgroups .sg__i:hover .sg__go { color: var(--gold); }
-  .pcard--cap:hover, .product:first-child:hover { background: var(--dark-2); }
 
   /* icon motion: lift, tilt and settle */
   :is(.product__ic, .cat__ic, .scard__ic, .chan__ic, .sg__ic, .benefit > .ic, .tile > .ic, .ecard > .ic, .issue .ic, .poi__art .ic, .dhead__ic .ic) { transition: transform .6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color .5s var(--ease), color .5s var(--ease); }
@@ -775,7 +764,7 @@ main, .foot, .top { position: relative; z-index: 1; }
 :focus-visible { outline-color: var(--orange); }
 .cta .btn--ghost { color: var(--on-dark); border-color: var(--on-dark-2); background: transparent; }
 .cta .btn--ghost:hover { background: var(--on-dark); color: var(--dark); }
-.cta .link, .tile--dark .link, .product:first-child .link { color: var(--orange); }
+.cta .link { color: var(--orange); }
 
 /* review round 5: centred arrows in round buttons, lighter cursor */
 .scard__go, .sg__go { display: grid; place-items: center; }
