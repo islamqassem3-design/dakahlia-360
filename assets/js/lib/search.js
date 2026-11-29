@@ -1,8 +1,8 @@
 // Local Arabic smart search: normalisation + light stemming + dialect synonyms + weighted scoring.
 // Runs fully in the browser; no data leaves the page.
-import { services } from '../data/services.js?v=202611291351';
-import { categories, agencies } from '../data/catalog.js?v=202611291351';
-import { places } from '../data/places.js?v=202611291351';
+import { services } from '../data/services.js?v=202611291357';
+import { categories, agencies } from '../data/catalog.js?v=202611291357';
+import { places } from '../data/places.js?v=202611291357';
 
 export function normalize(s = '') {
   return String(s)
