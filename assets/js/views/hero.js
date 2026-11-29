@@ -1,11 +1,11 @@
 // Landing hero: dark olive, the real Dakahlia outline drawing itself, centres lighting up,
 // the three products orbiting the map, mouse-driven depth, counting numbers and a moving query strip.
-import { icon } from '../ui.js?v=202611291133';
-import { GOV_OUTLINE, CENTER_COORDS } from '../data/geo.js?v=202611291133';
-import { places } from '../data/places.js?v=202611291133';
-import { services } from '../data/services.js?v=202611291133';
-import { sources } from '../data/meta.js?v=202611291133';
-import { discoverSources } from '../data/discover.js?v=202611291133';
+import { icon } from '../ui.js?v=202611291142';
+import { GOV_OUTLINE, CENTER_COORDS } from '../data/geo.js?v=202611291142';
+import { places } from '../data/places.js?v=202611291142';
+import { services } from '../data/services.js?v=202611291142';
+import { sources } from '../data/meta.js?v=202611291142';
+import { discoverSources } from '../data/discover.js?v=202611291142';
 
 const W = 560, H = 600, PAD = 36;
 const ring = GOV_OUTLINE.coordinates[0];
@@ -80,6 +80,7 @@ export function mountHero(root) {
     const tick = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 1400)); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1 && root.contains(el)) requestAnimationFrame(tick); };
     requestAnimationFrame(tick); setTimeout(() => { el.textContent = to; }, 2400);
   });
+  drawWithScroll(hx, root, reduce);
   // mouse depth: the map tilts toward the pointer, the orbit drifts the other way
   if (reduce || !matchMedia('(pointer: fine)').matches) return;
   const tilt = hx.querySelector('.hx__tilt'), orbit = hx.querySelector('.hx__orbit');
@@ -96,4 +97,44 @@ export function mountHero(root) {
     if (!raf) raf = requestAnimationFrame(step);
   });
   hx.addEventListener('pointerleave', () => { s.tx = 0; s.ty = 0; if (!raf) raf = requestAnimationFrame(step); });
+}
+
+// The map draws itself with the scroll: the outline traces, centres light up outward from Mansoura,
+// then the product chips arrive. A short intro draws the first part on load; scrolling (down or up) drives the rest.
+function drawWithScroll(hx, root, reduce) {
+  const line = hx.querySelector('.hx__line'), fill = hx.querySelector('.hx__fill');
+  const stage = hx.querySelector('.hx__stage');
+  const dots = [...hx.querySelectorAll('.hx__c')];
+  const chips = [...hx.querySelectorAll('.hx__chip')];
+  const pos = (g) => (g.getAttribute('transform').match(/[-\d.]+/g) || [0, 0]).map(Number);
+  const center = pos(hx.querySelector('.hx__c.is-pulse') || dots[0]);
+  const order = dots.map((g) => { const [x, y] = pos(g); return { g, d: Math.hypot(x - center[0], y - center[1]) }; }).sort((a, b) => a.d - b.d);
+  order.forEach((o, i) => { o.t = 0.18 + 0.62 * (i / Math.max(1, order.length - 1)); });
+  const chipT = [0.78, 0.86, 0.94];
+  const apply = (p) => {
+    line.style.strokeDashoffset = (1 - p).toFixed(4);
+    fill.style.opacity = Math.min(1, p * 1.1).toFixed(3);
+    order.forEach((o) => o.g.classList.toggle('on', p >= o.t));
+    chips.forEach((c, i) => c.classList.toggle('on', p >= chipT[i]));
+    hx.classList.toggle('is-drawn', p >= 0.98);
+  };
+  if (reduce) { apply(1); return; }
+  // how far the map has travelled through the viewport (0..1), normalised to the position at load
+  const raw = () => { const r = stage.getBoundingClientRect(); const vh = innerHeight; return Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.5 + r.height))); };
+  const v0 = Math.min(raw(), 0.92);
+  const scrollP = () => Math.max(0, Math.min(1, (raw() - v0) / (1 - v0)));
+  let intro = 0, shown = 0, raf = 0;
+  const INTRO = v0 > 0.15 ? 0.42 : 0, t0 = performance.now() + 250; // phones: map starts off-screen, so scroll draws it all
+  const tick = (t) => {
+    if (!root.contains(hx)) return;
+    intro = Math.min(INTRO, INTRO * Math.max(0, (t - t0) / 1600));
+    const target = Math.max(intro, INTRO + (1 - INTRO) * scrollP());
+    shown += (target - shown) * 0.12;
+    apply(shown);
+    raf = Math.abs(target - shown) > 0.001 || intro < INTRO ? requestAnimationFrame(tick) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('hashchange', () => removeEventListener('scroll', kick), { once: true });
+  kick();
 }
