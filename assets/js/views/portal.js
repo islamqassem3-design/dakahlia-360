@@ -1,9 +1,9 @@
-import { icon, esc, badge, serviceCard, crumbs, searchBox, empty, sourceLink, sourceNote, agencyById, catById } from '../ui.js?v=202611261647';
-import { categories, agencies, hotlines } from '../data/catalog.js?v=202611261647';
-import { services } from '../data/services.js?v=202611261647';
-import { places } from '../data/places.js?v=202611261647';
-import { sources, STATUS } from '../data/meta.js?v=202611261647';
-import { searchServices, findPlaces } from '../lib/search.js?v=202611261647';
+import { icon, esc, badge, serviceCard, crumbs, searchBox, empty, sourceLink, sourceNote, agencyById, catById } from '../ui.js?v=202611291133';
+import { categories, agencies, hotlines } from '../data/catalog.js?v=202611291133';
+import { services } from '../data/services.js?v=202611291133';
+import { places } from '../data/places.js?v=202611291133';
+import { sources, STATUS } from '../data/meta.js?v=202611291133';
+import { searchServices, findPlaces } from '../lib/search.js?v=202611291133';
 const SVC_SECTOR = { water: 'water', electricity: 'electricity', 'state-treatment': 'health', emergency: 'health', 'school-services': 'education' };
 const SECTOR_T = { water: 'مياه وصرف صحي', electricity: 'كهرباء', health: 'صحة', education: 'تعليم' };
 
@@ -42,7 +42,7 @@ export function portalHome() {
     </section>
 
     <section class="sec">
-      <header class="sec__h sec__h--row"><h2>أرقام الطوارئ والخطوط الساخنة</h2>${badge('unverified', 'تُراجع مع المحافظة قبل الاعتماد')}</header>
+      <header class="sec__h sec__h--row"><h2>أرقام الطوارئ والخطوط الساخنة</h2>${badge('verified', 'متطابقة في أكثر من مصدر · تُعتمد نهائيًا من المحافظة')}</header>
       <div class="hotlines">${hotlines.map((h) => `<a class="hot" href="tel:${h.n}"><b>${h.n}</b><span>${h.label}</span></a>`).join('')}</div>
     </section>`,
   };

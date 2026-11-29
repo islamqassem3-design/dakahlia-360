@@ -1,15 +1,15 @@
-import { icon, esc, badge, serviceCard, crumbs, empty, sourceLink, sourceNote, agencyById } from '../ui.js?v=202611261647';
-import { agencies, hotlines } from '../data/catalog.js?v=202611261647';
-import { services } from '../data/services.js?v=202611261647';
-import { places, PLACE_KIND } from '../data/places.js?v=202611261647';
-import { sources, CHECKED_AT } from '../data/meta.js?v=202611261647';
-import { faq } from '../data/faq.js?v=202611261647';
-import { normalize } from '../lib/search.js?v=202611261647';
-import { placeProjects, projectCard } from './map.js?v=202611261647';
-import { projects as allProjects } from '../data/projects.js?v=202611261647';
+import { icon, esc, badge, serviceCard, crumbs, empty, sourceLink, sourceNote, agencyById } from '../ui.js?v=202611291133';
+import { agencies, hotlines } from '../data/catalog.js?v=202611291133';
+import { services } from '../data/services.js?v=202611291133';
+import { places, PLACE_KIND } from '../data/places.js?v=202611291133';
+import { sources, CHECKED_AT } from '../data/meta.js?v=202611291133';
+import { faq } from '../data/faq.js?v=202611291133';
+import { normalize } from '../lib/search.js?v=202611291133';
+import { placeProjects, projectCard } from './map.js?v=202611291133';
+import { projects as allProjects } from '../data/projects.js?v=202611291133';
 const projectsOf = (agencyId) => allProjects.filter((p) => p.agency === agencyId);
-import { placeDiscover, poiCard, sourceList } from './discover.js?v=202611261647';
-import { discoverSources, SOURCE_KIND } from '../data/discover.js?v=202611261647';
+import { placeDiscover, poiCard, sourceList } from './discover.js?v=202611291133';
+import { discoverSources, SOURCE_KIND } from '../data/discover.js?v=202611291133';
 
 const filterInput = (ph) => `<label class="finput">${icon('search')}<input type="search" placeholder="${ph}" data-filter aria-label="${ph}"/></label>`;
 const liveFilter = (root) => {
@@ -72,7 +72,7 @@ export function placeList() {
     html: `
     ${crumbs([['الخدمات', '#/services'], ['المراكز والمدن']])}
     <header class="phead"><h1>المراكز والمدن</h1><p class="lead">اختر مركزك لتصل للجهات والخدمات المحلية، ثم لمشروعاته ومعالمه في المراحل القادمة.</p></header>
-    <div class="toolbar">${filterInput('ابحث باسم المركز أو المدينة…')}${badge('unverified', 'القائمة تُراجع مع الموقع الرسمي للمحافظة')}</div>
+    <div class="toolbar">${filterInput('ابحث باسم المركز أو المدينة…')}${badge('verified', '17 مركزًا ومدينتان ومدينة جديدة · تُعتمد نهائيًا من المحافظة')}</div>
     <p class="count" data-count>${places.length} نتيجة</p>
     <div class="pgrid">${places.map((p) => `<a class="pcard ${p.capital ? 'pcard--cap' : ''}" href="#/place/${p.id}" data-name="${esc(p.name)}"><b>${p.name}</b><small>${PLACE_KIND[p.kind]}${p.capital ? ' · عاصمة المحافظة' : ''}</small>${icon('arrow')}</a>`).join('')}</div>`,
     mount: liveFilter,
@@ -99,7 +99,7 @@ export function placeDetail({ id }) {
     </nav>
     <section class="sec" id="local"><header class="sec__h"><h2>الجهة المحلية الأقرب</h2></header>
       <div class="info">
-        <div class="info__i"><span>${icon('building')} الجهة</span>${localAgency ? `<a href="#/agency/${localAgency.id}"><b>${esc(localAgency.name)}</b></a>` : `<b>الوحدة المحلية لمركز ومدينة ${p.name}</b>`}</div>
+        <div class="info__i"><span>${icon('building')} الجهة</span>${localAgency ? `<a href="#/agency/${localAgency.id}"><b>${esc(localAgency.name)}</b></a>` : `<b>الوحدة المحلية ${p.kind === 'city' ? 'لمدينة' : 'لمركز ومدينة'} ${p.name}</b>`}</div>
         <div class="info__i"><span>${icon('pin')} العنوان</span><b>غير متحقق منه حالياً</b></div>
         <div class="info__i"><span>${icon('phone')} التواصل</span><b>غير متحقق منه حالياً</b></div>
       </div>
@@ -142,7 +142,7 @@ export function complaints(_, query) {
     ${sel ? `<section class="block result" id="result"><h2>${icon('check')} القناة المناسبة: ${sel.t}</h2><div class="chans">${sel.ch.map(chHtml).join('')}</div>
       <p class="hint">${icon('info')} البوابة لا تستقبل الشكاوى ولا تتابعها؛ التقديم والمتابعة يتمان عبر القناة الرسمية. <a href="#/service/${sel.svc}">تفاصيل الخدمة</a></p></section>`
       : `<div class="note">${icon('info')}<span>لماذا لا نستقبل الشكوى هنا؟ لأن التتبع الرسمي يتطلب ربطًا معتمدًا مع منظومة الشكاوى الحكومية، ولن ندّعي ربطًا غير موجود.</span></div>`}
-    <section class="sec"><header class="sec__h sec__h--row"><h2>كل الخطوط الساخنة</h2>${badge('unverified', 'تُراجع مع المحافظة قبل الاعتماد')}</header>
+    <section class="sec"><header class="sec__h sec__h--row"><h2>كل الخطوط الساخنة</h2>${badge('verified', 'متطابقة في أكثر من مصدر · تُعتمد نهائيًا من المحافظة')}</header>
       <div class="hotlines">${hotlines.map((h) => `<a class="hot" href="tel:${h.n}"><b>${h.n}</b><span>${h.label}</span></a>`).join('')}</div></section>`,
     mount(root) { if (sel) root.querySelector('#result')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
   };

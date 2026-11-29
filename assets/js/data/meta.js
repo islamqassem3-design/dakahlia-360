@@ -2,7 +2,7 @@
 // verified    : the official link responded when checked (checkedAt), content still needs agency review.
 // unverified  : information not confirmed yet → UI shows «غير متحقق منها حالياً».
 // demo        : sample data shown only to demonstrate the UI → always badged «بيانات تجريبية».
-export const CHECKED_AT = '2026-11-26'; // all links re-checked (status + page identity) on this date
+export const CHECKED_AT = '2026-11-29'; // all links re-checked (status + page identity) on this date
 
 export const STATUS = {
   verified: { label: 'رابط رسمي تم فحصه', tone: 'ok' },
@@ -14,7 +14,7 @@ export const STATUS = {
 
 // Official sources referenced by agencies/services. status = result of a link check on CHECKED_AT.
 export const sources = {
-  dakahlia: { name: 'الموقع الرسمي لمحافظة الدقهلية', url: 'https://www.dakahliya.gov.eg', status: 'down', note: 'النطاق الصحيح dakahliya.gov.eg، لكن الموقع كان يعرض خطأ (502 / شهادة أمان غير مطابقة) وقت الفحص.' },
+  dakahlia: { name: 'الموقع الرسمي لمحافظة الدقهلية', url: 'https://www.dakahliya.gov.eg', status: 'down', note: 'النطاق الصحيح dakahliya.gov.eg، لكن الموقع كان يعرض خطأ (502 / شهادة أمان غير مطابقة) وقت الفحص (26 و29 نوفمبر 2026).' },
   digital: { name: 'بوابة مصر الرقمية', url: 'https://digital.gov.eg', status: 'verified' },
   ppo: { name: 'بوابة مرور مصر', url: 'https://ppo.gov.eg', status: 'verified' },
   moi: { name: 'وزارة الداخلية', url: 'https://moi.gov.eg', status: 'verified' },
@@ -27,6 +27,7 @@ export const sources = {
   investinegypt: { name: 'منصة Invest in Egypt', url: 'https://www.investinegypt.gov.eg', status: 'verified' },
   eta: { name: 'مصلحة الضرائب المصرية', url: 'https://www.eta.gov.eg', status: 'verified' },
   hcww: { name: 'الشركة القابضة لمياه الشرب والصرف الصحي', url: 'https://www.hcww.com.eg', status: 'verified' },
+  dkwasc: { name: 'شركة مياه الشرب والصرف الصحي بالدقهلية', url: 'https://www.dkwasc.com.eg', status: 'verified' },
   eehc: { name: 'الشركة القابضة لكهرباء مصر', url: 'https://www.eehc.gov.eg', status: 'verified' },
   moe: { name: 'وزارة التربية والتعليم', url: 'https://moe.gov.eg', status: 'verified' },
   mohp: { name: 'وزارة الصحة والسكان', url: 'https://www.mohp.gov.eg', status: 'verified' },

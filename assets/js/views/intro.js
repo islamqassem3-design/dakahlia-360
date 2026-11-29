@@ -1,12 +1,12 @@
 // Landing page (layout A: classic hero plus sections), structured per the landing-page-design skill:
 // hero → problem/solution → benefits → tagline reveal → how it works → proof → FAQ → risk reversal → final CTA.
-import { icon } from '../ui.js?v=202611261647';
-import { heroHtml, mountHero } from './hero.js?v=202611261647';
-import { services } from '../data/services.js?v=202611261647';
-import { places } from '../data/places.js?v=202611261647';
-import { sources } from '../data/meta.js?v=202611261647';
-import { discoverSources, pois } from '../data/discover.js?v=202611261647';
-import { projects } from '../data/projects.js?v=202611261647';
+import { icon } from '../ui.js?v=202611291133';
+import { heroHtml, mountHero } from './hero.js?v=202611291133';
+import { services } from '../data/services.js?v=202611291133';
+import { places } from '../data/places.js?v=202611291133';
+import { sources } from '../data/meta.js?v=202611291133';
+import { discoverSources, pois } from '../data/discover.js?v=202611291133';
+import { projects } from '../data/projects.js?v=202611291133';
 
 const nSources = Object.keys(sources).length + Object.keys(discoverSources).length;
 
@@ -107,17 +107,6 @@ export function intro() {
     </section>`,
     mount(root) {
       mountHero(root);
-      // Hero demo: type the query once (respecting reduced motion).
-      const el = root.querySelector('.demo__typed'); if (!el) return;
-      const text = el.dataset.typed;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = text; root.querySelector('.demo')?.classList.add('done'); return; }
-      let i = 0;
-      const tick = () => {
-        if (!root.contains(el)) return;
-        el.textContent = text.slice(0, ++i);
-        if (i < text.length) setTimeout(tick, 55); else setTimeout(() => root.querySelector('.demo')?.classList.add('done'), 250);
-      };
-      setTimeout(tick, 600);
     },
   };
 }

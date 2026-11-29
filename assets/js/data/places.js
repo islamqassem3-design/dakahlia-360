@@ -1,4 +1,6 @@
-// Administrative directory. List must be re-checked against the governorate's official site before any official use.
+// Administrative directory: 17 مراكز (each with its city) + Kurdi and Gamasa as cities + New Mansoura.
+// Cross-checked 2026-11-29 with Arabic Wikipedia («قائمة مراكز محافظة الدقهلية»); the governorate site was unreachable.
+// «مركز شرطة الستاموني» (a police centre listed there) is not shown. Final confirmation belongs to the governorate.
 // No population, area or project figures are stored until an official source is attached.
 export const places = [
   { id: 'mansoura', name: 'المنصورة', kind: 'center', capital: true },
@@ -17,10 +19,10 @@ export const places = [
   { id: 'nabaroh', name: 'نبروه', kind: 'center' },
   { id: 'mahallet-demna', name: 'محلة دمنة', kind: 'center' },
   { id: 'matariya', name: 'المطرية', kind: 'center' },
-  { id: 'kurdi', name: 'الكردي', kind: 'center' },
+  { id: 'kurdi', name: 'الكردي', kind: 'city' },
   { id: 'mit-salsil', name: 'ميت سلسيل', kind: 'center' },
-  { id: 'gamasa', name: 'جمصة', kind: 'center', coastal: true },
+  { id: 'gamasa', name: 'جمصة', kind: 'city', coastal: true },
   { id: 'new-mansoura', name: 'المنصورة الجديدة', kind: 'new-city', agency: 'new-mansoura' },
 ];
 
-export const PLACE_KIND = { center: 'مركز ومدينة', 'new-city': 'مدينة جديدة' };
+export const PLACE_KIND = { center: 'مركز ومدينة', city: 'مدينة', 'new-city': 'مدينة جديدة' };
