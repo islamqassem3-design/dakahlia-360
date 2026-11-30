@@ -1306,3 +1306,13 @@ a, button, summary, label, select, input, textarea { touch-action: manipulation;
 
 /* review round: site olive unified to #3a4720; the home map hero keeps its original deeper olive (user liked it). */
 .hx, .mq { --dark: #2b3420; --dark-2: #343e27; --dark-3: #424d31; }
+
+/* feedback form («شاركنا رأيك») */
+.fbk { display: grid; gap: var(--s-200); max-width: 640px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-3xl); padding: var(--s-300); }
+.fbk--ok { justify-items: start; }
+.fbk__ic { width: 56px; height: 56px; border-radius: var(--r-full); display: grid; place-items: center; background: var(--orange); color: #fff; font-size: 28px; }
+.hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
+/* bigger map zoom buttons on phones */
+@media (max-width: 860px), (hover: none) {
+  .leaflet-touch .leaflet-bar a, .leaflet-bar a { width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 22px !important; }
+}

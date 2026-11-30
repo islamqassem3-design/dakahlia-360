@@ -1,9 +1,10 @@
-import { icon, esc, badge, serviceCard, crumbs, searchBox, empty, sourceLink, sourceNote, agencyById, catById } from '../ui.js?v=202611291410';
-import { categories, agencies, hotlines } from '../data/catalog.js?v=202611291410';
-import { services } from '../data/services.js?v=202611291410';
-import { places } from '../data/places.js?v=202611291410';
-import { sources, STATUS } from '../data/meta.js?v=202611291410';
-import { searchServices, findPlaces } from '../lib/search.js?v=202611291410';
+import { notify } from '../lib/notify.js?v=202611301658';
+import { icon, esc, badge, serviceCard, crumbs, searchBox, empty, sourceLink, sourceNote, agencyById, catById } from '../ui.js?v=202611301658';
+import { categories, agencies, hotlines } from '../data/catalog.js?v=202611301658';
+import { services } from '../data/services.js?v=202611301658';
+import { places } from '../data/places.js?v=202611301658';
+import { sources, STATUS } from '../data/meta.js?v=202611301658';
+import { searchServices, findPlaces } from '../lib/search.js?v=202611301658';
 const SVC_SECTOR = { water: 'water', electricity: 'electricity', 'state-treatment': 'health', emergency: 'health', 'school-services': 'education' };
 const SECTOR_T = { water: 'مياه وصرف صحي', electricity: 'كهرباء', health: 'صحة', education: 'تعليم' };
 
@@ -158,6 +159,7 @@ export function serviceDetail({ id }) {
         msg.hidden = false;
         msg.textContent = b.dataset.fb === 'yes' ? 'شكرًا لك. يساعدنا رأيك في تحسين البوابة.' : 'شكرًا لك. جرّب المساعد الذكي، أو قدّم استفسارك عبر منظومة الشكاوى الحكومية.';
         try { const k = 'd360.fb'; const d = JSON.parse(localStorage.getItem(k) || '{}'); d[box.dataset.feedback] = b.dataset.fb; localStorage.setItem(k, JSON.stringify(d)); } catch {}
+        notify(`تقييم خدمة: ${b.dataset.fb === 'yes' ? 'مفيدة' : 'غير كافية'}`, { النوع: 'تقييم صفحة خدمة', الخدمة: document.title.split(' · ')[0], التقييم: b.dataset.fb === 'yes' ? 'وصل لما يحتاجه' : 'لم يصل لما يحتاجه' });
       });
     },
   };

@@ -1,12 +1,13 @@
+import { notify } from '../lib/notify.js?v=202611301658';
 // Prototype Studio (#/studio?idea=) and interactive prototypes (#/proto/:type?idea=).
 // All prototype data is DEMO data stored in this browser; nothing connects to a government system.
-import { icon, esc, crumbs, empty, badge } from '../ui.js?v=202611291410';
-import { services } from '../data/services.js?v=202611291410';
-import { places } from '../data/places.js?v=202611291410';
-import { projects, sectors as projSectors } from '../data/projects.js?v=202611291410';
-import { loadLeaflet, baseMap } from './map.js?v=202611291410';
-import { getIdea, getWS, saveWS, stageOf, setStage, PROTO_TYPES, suggestProto, linkedProjects, val, sectorById } from '../lib/innovation.js?v=202611291410';
-import { isTeam } from '../lib/team.js?v=202611291410';
+import { icon, esc, crumbs, empty, badge } from '../ui.js?v=202611301658';
+import { services } from '../data/services.js?v=202611301658';
+import { places } from '../data/places.js?v=202611301658';
+import { projects, sectors as projSectors } from '../data/projects.js?v=202611301658';
+import { loadLeaflet, baseMap } from './map.js?v=202611301658';
+import { getIdea, getWS, saveWS, stageOf, setStage, PROTO_TYPES, suggestProto, linkedProjects, val, sectorById } from '../lib/innovation.js?v=202611301658';
+import { isTeam } from '../lib/team.js?v=202611301658';
 
 const DEMO = 'نموذج تجريبي ببيانات تجريبية للعرض فقط، ولا يتصل بأي نظام حكومي.';
 const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -86,6 +87,7 @@ function bookingMount(root) {
       if (!/^01[0125]\d{8}$/.test(phone)) { err.hidden = false; err.textContent = 'رقم الموبايل يجب أن يكون 11 رقمًا ويبدأ بـ 010 أو 011 أو 012 أو 015.'; return; }
       err.hidden = true; const ref = `DEMO-${(Date.now() % 100000).toString().padStart(5, '0')}`;
       const l = store(K, []); l.push({ ...st, ref }); put(K, l);
+      notify(`حجز تجريبي ${ref}`, { النوع: 'حجز موعد (نموذج تجريبي)', الخدمة: st.svc, المركز: st.place, الموعد: `${st.day} ${st.time}`, الاسم: name, الموبايل: phone });
       el.querySelector('[data-sum]').textContent = `${st.svc} · ${st.place} · ${st.day} الساعة ${st.time}. ستصلك رسالة تذكير بالمستندات (محاكاة).`;
       el.querySelector('[data-ref]').textContent = `رقم الحجز: ${ref}`; go(4); mine(); return;
     }
@@ -177,6 +179,7 @@ function reportingMount(root) {
     const msg = !cat ? 'اختر نوع البلاغ.' : !place ? 'اختر المركز.' : desc.length < 6 ? 'اكتب وصفًا قصيرًا للمشكلة.' : '';
     if (msg) { err.hidden = false; err.textContent = msg; return; }
     err.hidden = true; const l = store(K, []); l.push({ cat, place, desc, s: 0, ref: `DEMO-R${(Date.now() % 10000).toString().padStart(4, '0')}` }); put(K, l);
+    notify(`بلاغ تجريبي: ${cat}`, { النوع: 'بلاغ (نموذج تجريبي)', التصنيف: cat, المركز: place, الوصف: desc, الرقم: l[l.length - 1].ref });
     e.target.reset(); cat = ''; el.querySelectorAll('[data-cat]').forEach((o) => o.classList.remove('on')); list();
   });
   list();

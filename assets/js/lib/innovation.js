@@ -1,11 +1,11 @@
 // Innovation & Project Development layer (add-only).
 // Storage: browser localStorage (no backend). Intelligence: transparent rule-based simulation, NOT a connected AI
 // and NOT field research. Every generated text is a draft the user edits.
-import { sectorsIdeas, HORIZON } from '../data/ideas.js?v=202611291410';
-import { projects, sectors as projSectors } from '../data/projects.js?v=202611291410';
-import { places } from '../data/places.js?v=202611291410';
-import { agencies } from '../data/catalog.js?v=202611291410';
-import { normalize, tokens } from './search.js?v=202611291410';
+import { sectorsIdeas, HORIZON } from '../data/ideas.js?v=202611301658';
+import { projects, sectors as projSectors } from '../data/projects.js?v=202611301658';
+import { places } from '../data/places.js?v=202611301658';
+import { agencies } from '../data/catalog.js?v=202611301658';
+import { normalize, tokens } from './search.js?v=202611301658';
 
 export const SIM_NOTE = 'محاكاة قائمة على قواعد (Demo)، ليست ذكاءً اصطناعيًا متصلًا ولا دراسة ميدانية. راجع وعدّل.';
 

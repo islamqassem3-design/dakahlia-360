@@ -1,12 +1,12 @@
 // Landing page (layout A: classic hero plus sections), structured per the landing-page-design skill:
 // hero → problem/solution → benefits → tagline reveal → how it works → proof → FAQ → risk reversal → final CTA.
-import { icon } from '../ui.js?v=202611291410';
-import { heroHtml, mountHero } from './hero.js?v=202611291410';
-import { services } from '../data/services.js?v=202611291410';
-import { places } from '../data/places.js?v=202611291410';
-import { sources } from '../data/meta.js?v=202611291410';
-import { discoverSources, pois } from '../data/discover.js?v=202611291410';
-import { projects } from '../data/projects.js?v=202611291410';
+import { icon } from '../ui.js?v=202611301658';
+import { heroHtml, mountHero } from './hero.js?v=202611301658';
+import { services } from '../data/services.js?v=202611301658';
+import { places } from '../data/places.js?v=202611301658';
+import { sources } from '../data/meta.js?v=202611301658';
+import { discoverSources, pois } from '../data/discover.js?v=202611301658';
+import { projects } from '../data/projects.js?v=202611301658';
 
 const nSources = Object.keys(sources).length + Object.keys(discoverSources).length;
 
@@ -100,10 +100,11 @@ export function intro() {
     </section>
 
     <section class="cta" data-reveal>
-      <p class="caption-3 cta__k">${icon('shield')} بدون ربط بأي نظام حكومي، وبدون جمع بيانات شخصية</p>
+      <p class="caption-3 cta__k">${icon('shield')} بدون ربط بأي نظام حكومي، وبدون تسجيل دخول</p>
       <h2 class="heading-3">جرّبها الآن من أي موبايل</h2>
       <p class="body-3">النموذج لا يستبدل أي منصة قائمة، وكل بيانات تجريبية فيه معلّمة بوضوح.</p>
       <a class="btn btn--light btn--lg" href="#/services">جرّب المنصة الآن ${icon('arrow')}</a>
+      <a class="link" href="#/feedback">أو شاركنا رأيك وأفكارك ${icon('arrow')}</a>
     </section>`,
     mount(root) {
       mountHero(root);

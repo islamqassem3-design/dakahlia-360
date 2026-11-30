@@ -1,22 +1,24 @@
-import { intro } from './views/intro.js?v=202611291410';
-import { portalHome, browse, serviceDetail } from './views/portal.js?v=202611291410';
-import { agencyList, agencyDetail, placeList, placeDetail, complaints, faqView, dataPolicy } from './views/directory.js?v=202611291410';
-import { discover, poiDetail, invest } from './views/discover.js?v=202611291410';
-import { mapView, projectDetail, projectBrief } from './views/map.js?v=202611291410';
-import { mountAssistant } from './assistant.js?v=202611291410';
-import { mountPalette, searchPage } from './palette.js?v=202611291410';
-import { searchServices } from './lib/search.js?v=202611291410';
-import { esc } from './ui.js?v=202611291410';
-import { privacy, terms, notFound } from './views/legal.js?v=202611291410';
-import { mountCursor } from './cursor.js?v=202611291410';
-import { mountPWA } from './pwa.js?v=202611291410';
-import { mountTouch } from './touch.js?v=202611291410';
-import { mountAIPanel } from './aipanel.js?v=202611291410';
-import { ideas } from './views/ideas.js?v=202611291410';
-import { team } from './views/team.js?v=202611291410';
-import { workspace, proposal } from './views/workspace.js?v=202611291410';
-import { lab } from './views/lab.js?v=202611291410';
-import { studio, proto } from './views/studio.js?v=202611291410';
+import { intro } from './views/intro.js?v=202611301658';
+import { portalHome, browse, serviceDetail } from './views/portal.js?v=202611301658';
+import { agencyList, agencyDetail, placeList, placeDetail, complaints, faqView, dataPolicy } from './views/directory.js?v=202611301658';
+import { discover, poiDetail, invest } from './views/discover.js?v=202611301658';
+import { mapView, projectDetail, projectBrief } from './views/map.js?v=202611301658';
+import { mountAssistant } from './assistant.js?v=202611301658';
+import { mountPalette, searchPage } from './palette.js?v=202611301658';
+import { searchServices } from './lib/search.js?v=202611301658';
+import { esc } from './ui.js?v=202611301658';
+import { feedback } from './views/feedback.js?v=202611301658';
+import { mountCounter } from './lib/notify.js?v=202611301658';
+import { privacy, terms, notFound } from './views/legal.js?v=202611301658';
+import { mountCursor } from './cursor.js?v=202611301658';
+import { mountPWA } from './pwa.js?v=202611301658';
+import { mountTouch } from './touch.js?v=202611301658';
+import { mountAIPanel } from './aipanel.js?v=202611301658';
+import { ideas } from './views/ideas.js?v=202611301658';
+import { team } from './views/team.js?v=202611301658';
+import { workspace, proposal } from './views/workspace.js?v=202611301658';
+import { lab } from './views/lab.js?v=202611301658';
+import { studio, proto } from './views/studio.js?v=202611301658';
 
 const routes = [
   [/^\/?$/, intro, 'home'],
@@ -46,6 +48,7 @@ const routes = [
   [/^\/studio$/, studio, 'ideas'],
   [/^\/proto\/([\w-]+)$/, (m, q) => proto({ type: m[1] }, q), 'ideas'],
   [/^\/terms$/, terms, ''],
+  [/^\/feedback$/, feedback, ''],
 ];
 
 const view = document.getElementById('view');
@@ -144,5 +147,6 @@ mountPalette();
 mountAIPanel();
 mountCursor();
 mountPWA();
+mountCounter();
 mountTouch();
 render();
