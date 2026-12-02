@@ -1,6 +1,6 @@
 // «شاركنا رأيك»: a short message form that reaches the owner by email (Web3Forms, free).
-import { icon, crumbs, esc } from '../ui.js?v=202612021054';
-import { notify, canNotify } from '../lib/notify.js?v=202612021054';
+import { icon, crumbs, esc } from '../ui.js?v=202612021100';
+import { notify, canNotify } from '../lib/notify.js?v=202612021100';
 
 const KINDS = ['رأي في النموذج', 'اقتراح فكرة', 'طلب تواصل أو اجتماع', 'ملاحظة على معلومة'];
 

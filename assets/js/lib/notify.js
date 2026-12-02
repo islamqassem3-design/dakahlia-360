@@ -1,5 +1,5 @@
 // Sends a short message to the owner's email through Web3Forms (free). Silent no-op when no key is set.
-import { CONFIG } from '../config.js?v=202612021054';
+import { CONFIG } from '../config.js?v=202612021100';
 
 export const canNotify = () => !!CONFIG.web3formsKey;
 

@@ -1,10 +1,10 @@
 // Unified search across the three products (Phase 04).
 // Services use the dedicated weighted engine; other entities use a light token scorer.
-import { tokens, searchServices, findPlaces } from './search.js?v=202612021054';
-import { agencies } from '../data/catalog.js?v=202612021054';
-import { places, PLACE_KIND } from '../data/places.js?v=202612021054';
-import { projects, sectors } from '../data/projects.js?v=202612021054';
-import { pois, poiCats, economy } from '../data/discover.js?v=202612021054';
+import { tokens, searchServices, findPlaces } from './search.js?v=202612021100';
+import { agencies } from '../data/catalog.js?v=202612021100';
+import { places, PLACE_KIND } from '../data/places.js?v=202612021100';
+import { projects, sectors } from '../data/projects.js?v=202612021100';
+import { pois, poiCats, economy } from '../data/discover.js?v=202612021100';
 
 const toks = (s) => tokens(s);
 const near = (a, b) => a.length >= 3 && b.length >= 3 && (a.startsWith(b) || b.startsWith(a));

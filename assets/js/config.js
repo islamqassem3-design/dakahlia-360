@@ -4,6 +4,6 @@
 // goatcounter  : the free GoatCounter site code (the "xxx" in xxx.goatcounter.com) for a simple visit counter
 //                without cookies.
 export const CONFIG = {
-  web3formsKey: '',
+  web3formsKey: '8b5f64ea-4747-478e-a2a9-992e6981265f',
   goatcounter: 'dakahlia360',
 };
