@@ -5,5 +5,5 @@
 //                without cookies.
 export const CONFIG = {
   web3formsKey: '',
-  goatcounter: '',
+  goatcounter: 'dakahlia360',
 };

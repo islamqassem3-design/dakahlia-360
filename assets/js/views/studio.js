@@ -1,13 +1,13 @@
-import { notify } from '../lib/notify.js?v=202611301658';
+import { notify } from '../lib/notify.js?v=202612021054';
 // Prototype Studio (#/studio?idea=) and interactive prototypes (#/proto/:type?idea=).
 // All prototype data is DEMO data stored in this browser; nothing connects to a government system.
-import { icon, esc, crumbs, empty, badge } from '../ui.js?v=202611301658';
-import { services } from '../data/services.js?v=202611301658';
-import { places } from '../data/places.js?v=202611301658';
-import { projects, sectors as projSectors } from '../data/projects.js?v=202611301658';
-import { loadLeaflet, baseMap } from './map.js?v=202611301658';
-import { getIdea, getWS, saveWS, stageOf, setStage, PROTO_TYPES, suggestProto, linkedProjects, val, sectorById } from '../lib/innovation.js?v=202611301658';
-import { isTeam } from '../lib/team.js?v=202611301658';
+import { icon, esc, crumbs, empty, badge } from '../ui.js?v=202612021054';
+import { services } from '../data/services.js?v=202612021054';
+import { places } from '../data/places.js?v=202612021054';
+import { projects, sectors as projSectors } from '../data/projects.js?v=202612021054';
+import { loadLeaflet, baseMap } from './map.js?v=202612021054';
+import { getIdea, getWS, saveWS, stageOf, setStage, PROTO_TYPES, suggestProto, linkedProjects, val, sectorById } from '../lib/innovation.js?v=202612021054';
+import { isTeam } from '../lib/team.js?v=202612021054';
 
 const DEMO = 'نموذج تجريبي ببيانات تجريبية للعرض فقط، ولا يتصل بأي نظام حكومي.';
 const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
